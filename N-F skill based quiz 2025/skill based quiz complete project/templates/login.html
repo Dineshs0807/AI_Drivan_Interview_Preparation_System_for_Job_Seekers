@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Portal | Skill Based Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FCF6F5;
+            --burgundy: #990011;
+            --burgundy-light: rgba(153, 0, 17, 0.1);
+            --burgundy-dark: #7A000E;
+        }
+        
+        body {
+            background-color: var(--cream);
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: var(--burgundy);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .portal-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .portal-card {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 40px 30px;
+            width: 380px;
+            box-shadow: 0 8px 30px rgba(153, 0, 17, 0.08);
+            border-top: 4px solid var(--burgundy);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        .portal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(153, 0, 17, 0.12);
+        }
+        
+        .portal-card h2 {
+            color: var(--burgundy);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        
+        .portal-card h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--burgundy);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--burgundy);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            background: #FFFFFF;
+            border: 1px solid rgba(153, 0, 17, 0.3);
+            border-radius: 8px;
+            color: #333;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--burgundy);
+            box-shadow: 0 0 0 3px rgba(153, 0, 17, 0.1);
+        }
+        
+        .btn {
+            background: var(--burgundy);
+            color: #FFFFFF;
+            border: none;
+            padding: 14px 24px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .btn:hover {
+            background: var(--burgundy-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(153, 0, 17, 0.2);
+        }
+        
+        .admin-link {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 24px;
+            background: #FFFFFF;
+            color: var(--burgundy);
+            border: 2px solid var(--burgundy);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .admin-link:hover {
+            background: var(--burgundy);
+            color: #FFFFFF;
+            box-shadow: 0 5px 15px rgba(153, 0, 17, 0.2);
+        }
+        
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--burgundy), transparent);
+            margin: 30px auto;
+            width: 80%;
+            opacity: 0.3;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 15px;
+            }
+            
+            .portal-container {
+                gap: 30px;
+            }
+            
+            .portal-card {
+                width: 100%;
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Skill Based Quiz</h1>
+            <p>Test your knowledge and skills</p>
+        </div>
+        
+        <hr>
+        
+        <div class="portal-container">
+            <div class="portal-card">
+                <h2>User Registration</h2>
+                <form action="/register" method="post">
+                    <div class="form-group">
+                        <label for="reg_username">Username</label>
+                        <input type="text" id="reg_username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg_mail">Email</label>
+                        <input type="email" id="reg_mail" name="mail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg_password">Password</label>
+                        <input type="password" id="reg_password" name="pass" required>
+                    </div>
+                    <button type="submit" class="btn">Register</button>
+                </form>
+            </div>
+            
+            <div class="portal-card">
+                <h2>User Login</h2>
+                <form action="/login" method="post">
+                    <div class="form-group">
+                        <label for="login_username">Email</label>
+                        <input type="email" id="login_username" name="userid" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login_password">Password</label>
+                        <input type="password" id="login_password" name="pass" required>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </form>
+            </div>
+        </div>
+        
+        <center>
+            <a href="/admin" class="admin-link">Admin Portal</a>
+        </center>
+    </div>
+</body>
+</html>

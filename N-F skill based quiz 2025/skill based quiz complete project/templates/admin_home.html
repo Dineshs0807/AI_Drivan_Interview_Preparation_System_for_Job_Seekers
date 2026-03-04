@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Skill Based Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FCF6F5;
+            --burgundy: #990011;
+            --burgundy-light: rgba(153, 0, 17, 0.1);
+            --burgundy-dark: #7A000E;
+        }
+        
+        body {
+            background-color: var(--cream);
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--burgundy);
+            font-weight: 700;
+        }
+        
+        .header {
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: var(--burgundy);
+            border-radius: 2px;
+        }
+        
+        .dashboard-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .menu-item {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(153, 0, 17, 0.08);
+            border-top: 4px solid var(--burgundy);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            text-decoration: none;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(153, 0, 17, 0.12);
+            background: var(--burgundy);
+        }
+        
+        .menu-item:hover h2 {
+            color: #FFFFFF;
+        }
+        
+        .menu-item h2 {
+            font-size: 1.5rem;
+            margin: 0;
+            color: var(--burgundy);
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-top: 50px;
+            padding: 14px 32px;
+            background: #FFFFFF;
+            color: var(--burgundy);
+            border: 2px solid var(--burgundy);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .back-btn:hover {
+            background: var(--burgundy);
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px rgba(153, 0, 17, 0.15);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 15px;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .menu-item {
+                padding: 20px;
+            }
+            
+            .menu-item h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Admin Dashboard</h1>
+        </div>
+        
+        <div class="dashboard-menu">
+            <a href="/main" class="menu-item">
+                <h2>Add Questions</h2>
+            </a>
+            <a href="/user_answer" class="menu-item">
+                <h2>User Answers</h2>
+            </a>
+            <a href="/feedback_answer" class="menu-item">
+                <h2>User Feedbacks</h2>
+            </a>
+        </div>
+        
+        <a href="/index" class="back-btn">Back to Home</a>
+    </div>
+</body>
+</html>

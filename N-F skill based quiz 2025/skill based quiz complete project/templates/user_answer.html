@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Data | Skill Based Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FCF6F5;
+            --burgundy: #990011;
+            --burgundy-light: rgba(153, 0, 17, 0.1);
+            --burgundy-dark: #7A000E;
+        }
+        
+        body {
+            background-color: var(--cream);
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: var(--burgundy);
+            font-size: 2.5rem;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: var(--burgundy);
+            border-radius: 2px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 30px 0;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(153, 0, 17, 0.1);
+            border-radius: 12px;
+            background: white;
+        }
+        
+        .data-table thead {
+            background-color: var(--burgundy);
+            color: white;
+        }
+        
+        .data-table th {
+            padding: 18px 15px;
+            text-align: left;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .data-table tbody tr {
+            transition: all 0.2s ease;
+        }
+        
+        .data-table tbody tr:nth-child(even) {
+            background-color: rgba(252, 246, 245, 0.7);
+        }
+        
+        .data-table tbody tr:hover {
+            background-color: rgba(153, 0, 17, 0.05);
+        }
+        
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(153, 0, 17, 0.1);
+            color: #333;
+        }
+        
+        .emotion-img {
+            max-width: 100px;
+            max-height: 100px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 14px 32px;
+            background: var(--burgundy);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(153, 0, 17, 0.2);
+        }
+        
+        .back-btn:hover {
+            background: var(--burgundy-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(153, 0, 17, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .data-table th, 
+            .data-table td {
+                padding: 12px 10px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>User Data</h1>
+        </div>
+        
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Emotion Data</th>
+                    <th>Mark</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in user_data %}
+                    <tr>
+                        <td>{{ row[1] }}</td>
+                        <td>{{ row[2] }}</td>
+                       <!-- <td><img src="data:image/png;base64,{{ row[3] }}" alt="Emotion Analysis" class="emotion-img"></td> -->
+                       <td>{{ row[3] }}</td> 
+                       <td>{{ row[4] }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <center>
+            <a href="/" class="back-btn">Back to Home</a>
+        </center>
+    </div>
+</body>
+</html>

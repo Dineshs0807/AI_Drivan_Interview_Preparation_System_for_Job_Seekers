@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Success | Skiller Quiz</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="{{url_for('static', filename='assets/img/favicon.png')}}" rel="icon">
+  <link href="{{url_for('static', filename='assets/img/apple-touch-icon.png')}}" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #FCF6F5;
+      --burgundy: #990011;
+      --burgundy-dark: #7A000E;
+      --burgundy-light: rgba(153, 0, 17, 0.1);
+    }
+    
+    body {
+      background-color: var(--cream);
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    
+    #header {
+      background-color: var(--burgundy);
+      padding: 20px 0;
+      position: fixed;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    #logo a {
+      color: white;
+      font-weight: 700;
+      font-size: 28px;
+      text-decoration: none;
+    }
+    
+    #hero {
+      background-color: var(--cream);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 80px;
+    }
+    
+    .hero-container {
+      max-width: 800px;
+      width: 90%;
+      text-align: center;
+    }
+    
+    .success-card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(153, 0, 17, 0.1);
+      border-top: 5px solid var(--burgundy);
+      margin-bottom: 30px;
+    }
+    
+    .success-card h2 {
+      color: var(--burgundy);
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+    
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    label {
+      color: var(--burgundy);
+      font-weight: 500;
+      text-align: left;
+      font-size: 1.1rem;
+    }
+    
+    textarea {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid rgba(153, 0, 17, 0.2);
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      min-height: 150px;
+      transition: all 0.3s ease;
+    }
+    
+    textarea:focus {
+      outline: none;
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(153, 0, 17, 0.1);
+    }
+    
+    .btn {
+      background: var(--burgundy);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      margin: 10px;
+    }
+    
+    .btn:hover {
+      background: var(--burgundy-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(153, 0, 17, 0.3);
+    }
+    
+    .btn-secondary {
+      background: white;
+      color: var(--burgundy);
+      border: 2px solid var(--burgundy);
+    }
+    
+    .btn-secondary:hover {
+      background: var(--burgundy-light);
+    }
+    
+    #footer {
+      background-color: var(--burgundy);
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+    }
+    
+    .copyright {
+      margin-bottom: 10px;
+    }
+    
+    .credits a {
+      color: #FCF6F5;
+      text-decoration: none;
+    }
+    
+    @media (max-width: 768px) {
+      .success-card {
+        padding: 30px 20px;
+      }
+      
+      .success-card h2 {
+        font-size: 1.8rem;
+      }
+      
+      .btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="fixed-top">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div id="logo">
+        <a href="{{ url_for('index') }}"><p style="font-weight: 800;color: white;font-size: 28px;">SKILLER</p></a>
+      </div>
+    </div>
+  </header><!-- End Header -->
+
+  <!-- ======= Hero Section ======= -->
+  <section id="hero">
+    <div class="hero-container">
+      <div class="success-card" data-aos="zoom-in" data-aos-delay="100">
+        <form action="/submit_feedback" method="post">
+          <h2>File Submitted Successfully</h2>
+          
+          <div>
+            <label for="feedback">Your Feedback:</label>
+            <textarea id="feedback" name="feedback" required></textarea>
+          </div>
+          
+          <div>
+            <button type="submit" class="btn">Submit Feedback</button>
+            <a href="/login" class="btn btn-secondary">Back</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section><!-- End Hero Section -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <div class="container">
+      <div class="copyright">
+        &copy; Copyright <strong>Skiller</strong>. All Rights Reserved
+      </div>
+      <div class="credits">
+        Designed by <a href="#">Someone from India</a>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+</body>
+
+</html>

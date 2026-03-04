@@ -1,0 +1,11 @@
+Question,OriginalOrder,Answer
+what is python?,python,"['Python', 'programing', 'language']"
+Which keyword is used for function in Python language?,python,['def']
+What is a pass in Python?,python,"['means', 'performing', 'operation']"
+what is string in python,python,"['sequence', 'characters']"
+What is a break statement,python,"['used', 'break', 'loop', 'statement']"
+Is Python code compiled or interpreted?,python,"['yes', 'Interpreted']"
+What does the ‘#’ symbol do in Python?,python,"['used', 'comment']"
+"Python supports the creation of anonymous functions at runtime, using a construct called",python,['lambda']
+What does pip stand for python?,python,"['Preferred', 'Installer', 'Program']"
+Can we Pass a function as an argument in Python?,python,['yes']

@@ -1,0 +1,11 @@
+Question,OriginalOrder,Answer,Video,Transcript
+"Python supports the creation of anonymous functions at runtime, using a construct called",python,['lambda'],recorded_video_1.webm,Lambda
+Is Python code compiled or interpreted?,python,"['yes', 'Interpreted']",recorded_video_10.webm,preferred insta
+what is string in python,python,"['sequence', 'characters']",recorded_video_2.webm,Python is a interpreter language
+what is python?,python,"['Python', 'programing', 'language']",recorded_video_3.webm,sequence and characters
+What is a break statement,python,"['used', 'break', 'loop', 'statement']",recorded_video_4.webm,Python is a interpreter language
+What is a pass in Python?,python,"['means', 'performing', 'operation']",recorded_video_5.webm,break statement used to break the
+What does the # symbol do in Python?,python,"['used', 'comment']",recorded_video_6.webm,as in Python is referred
+Who developed Python Programming Language?,python,"['Guido', 'van', 'Rossum']",recorded_video_7.webm,comment
+Can we Pass a function as an argument in Python?,python,['yes'],recorded_video_8.webm,Rado win Roshan
+What does pip stand for python?,python,"['Preferred', 'Installer', 'Program']",recorded_video_9.webm,love

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Question | Skill Based Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FCF6F5;
+            --burgundy: #990011;
+            --burgundy-light: rgba(153, 0, 17, 0.1);
+            --burgundy-dark: #7A000E;
+        }
+        
+        body {
+            background-color: var(--cream);
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: var(--burgundy);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--burgundy);
+            border-radius: 2px;
+        }
+        
+        .question-form {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(153, 0, 17, 0.08);
+            border-top: 4px solid var(--burgundy);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--burgundy);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            background: #FFFFFF;
+            border: 1px solid rgba(153, 0, 17, 0.3);
+            border-radius: 8px;
+            color: #333;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--burgundy);
+            box-shadow: 0 0 0 3px rgba(153, 0, 17, 0.1);
+        }
+        
+        .btn {
+            background: var(--burgundy);
+            color: #FFFFFF;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background: var(--burgundy-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(153, 0, 17, 0.2);
+        }
+        
+        .admin-link {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 24px;
+            background: #FFFFFF;
+            color: var(--burgundy);
+            border: 2px solid var(--burgundy);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .admin-link:hover {
+            background: var(--burgundy);
+            color: #FFFFFF;
+            box-shadow: 0 5px 15px rgba(153, 0, 17, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 15px;
+            }
+            
+            .question-form {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Add Question</h1>
+        </div>
+        
+        <div class="question-form">
+            <form action="/add" method="post">
+                <div class="form-group">
+                    <label for="question">Question:</label>
+                    <input type="text" id="question" name="ques" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="answer">Answer:</label>
+                    <input type="text" id="answer" name="ans" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="language">Language:</label>
+                    <input type="text" id="language" name="language" required>
+                </div>
+                
+                <button type="submit" class="btn">Submit Question</button>
+            </form>
+        </div>
+        
+        <center>
+            <a href="/admin" class="admin-link">Back to Admin</a>
+        </center>
+    </div>
+</body>
+</html>
